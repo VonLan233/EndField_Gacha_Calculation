@@ -89,7 +89,7 @@ def target_char_copies(x):
 
 
 def save_csv(results, filename="results.csv"):
-    filepath = f"D:/EndField_Possibility_CAL/{filename}"
+    filepath = os.path.join(os.path.dirname(os.path.abspath(__file__)), filename)
     with open(filepath, 'w', newline='', encoding='utf-8-sig') as f:
         writer = csv.writer(f)
         writer.writerow([

@@ -23,7 +23,8 @@ plt.rcParams['figure.dpi'] = 150
 plt.rcParams['savefig.bbox'] = 'tight'
 
 COLORS = ['#4C78A8', '#F58518', '#E45756', '#72B7B2', '#54A24B', '#EECA3B', '#B279A2']
-CHART_DIR = 'charts'
+CHART_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'charts')
+os.makedirs(CHART_DIR, exist_ok=True)
 
 N = 200000
 device = 'cuda' if torch.cuda.is_available() else 'cpu'

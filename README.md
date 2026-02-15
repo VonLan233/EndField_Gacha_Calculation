@@ -332,9 +332,14 @@ UP角色结束后加入后续池子的常驻6★部分（持续2期）。在为�
 ## 运行方式
 
 ```bash
-# 需要 Python 3、PyTorch (CUDA)、NumPy、Matplotlib
-python main.py              # 运行模拟，输出结果表格和CSV
-python generate_charts.py   # 生成概率分布图表
+# 安装依赖
+pip install -r requirements.txt
+
+# 运行模拟，输出结果表格和CSV
+python main.py
+
+# 生成概率分布图表（保存至 charts/ 目录）
+python generate_charts.py
 ```
 
 - 设备：NVIDIA GPU（已在RTX 5080上测试，93秒完成全部42组合 × 200,000次模拟）
@@ -344,18 +349,14 @@ python generate_charts.py   # 生成概率分布图表
 ## 文件结构
 
 ```
-config.py            # 卡池参数常量
+config.py            # 卡池参数常量（修改此文件即可适配规则变动）
 simulator.py         # CPU模拟器（参考实现）
-gpu_simulator.py     # GPU加速模拟器（PyTorch CUDA）
-main.py              # 入口：运行模拟、输出结果
+gpu_simulator.py     # GPU加速模拟器（PyTorch CUDA，主力）
+main.py              # 入口：运行全部42种组合模拟、输出结果
 generate_charts.py   # 生成概率分布图表
-results.csv          # 详细结果数据
-charts/              # 概率分布图
-  char_cdf_all.png       # 角色池CDF（全潜能）
-  char_01_hist.png       # 01角色池直方图（双峰分布）
-  weapon_01_dist.png     # 01武器池分布（双峰分布）
-  stats_comparison.png   # 各统计量对比
-  resource_feedback.png  # 资源反哺效应
+requirements.txt     # Python 依赖
+charts/              # 概率分布图（由 generate_charts.py 生成）
+results.csv          # 详细结果数据（由 main.py 生成）
 ```
 
 ## 参考来源
